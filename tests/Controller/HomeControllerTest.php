@@ -28,4 +28,18 @@ final class HomeControllerTest extends WebTestCase
         $client->request('GET', '/');
         self::assertResponseRedirects('/fr');
     }
+    
+    public function testLanguageSwitch(): void
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/fr');
+        $client->clickLink('EN');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Hi, I\'m Jordan');
+
+        $client->clickLink('FR');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Bonjour, je suis Jordan');
+    }
 }
