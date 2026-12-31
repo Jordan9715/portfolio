@@ -5,4 +5,48 @@
 {% block body %}
     <h1>{{ 'home.title'|trans }}</h1>
     <p>{{ 'home.subtitle'|trans }}</p>
+
+    <section id="about">
+        <h2>{{ 'about.title'|trans }}</h2>
+        <p>{{ 'about.description'|trans }}</p>
+
+    </section>
+
+    <section id="skills">
+        <h2>{{ 'skills.title'|trans }}</h2>
+        <p>{{ 'skills.description'|trans }}</p>
+
+        <h3>{{ 'skills.development'|trans }}</h3>
+        <ul>
+            <li>{{ 'skills.development.backend'|trans }} : PHP, Symfony, Twig</li>
+            <li>{{ 'skills.development.frontend'|trans }} : HTML, CSS, JavaScript</li>
+            <li>{{ 'skills.development.database'|trans }} : MySQL, SQL, Doctrine</li>
+            <li>{{ 'skills.development.programming'|trans }} : C, C++</li>
+        </ul>
+
+        <h3>{{ 'skills.networking'|trans }}</h3>
+        <ul>
+            <li>{{ 'skills.networking.infrastructure'|trans }} : VLAN, VPN WireGuard </li>
+            <li>{{ 'skills.networking.protocols'|trans }} : TCP/IP, DNS, DHCP</li>
+        </ul>
+
+        <h3>{{ 'skills.systems'|trans }}</h3>
+        <ul>
+            <li>{{ 'skills.systems.os'|trans }} : Windows, Linux, macOS</li>
+            <li>{{ 'skills.systems.virtualization'|trans }} : VMware, VirtualBox, Proxmox, Docker</li>
+            <li>{{ 'skills.systems.support'|trans }} : {{ 'skills.systems.support_items'|trans }}</li>
+        </ul>
+
+        <h3>{{ 'skills.fiber'|trans }}</h3>
+        <ul>
+            <li>{{ 'skills.fiber.installation'|trans }} : {{ 'skills.fiber.installation_items'|trans }}</li>
+            <li>{{ 'skills.fiber.testing'|trans }} : {{ 'skills.fiber.testing_items'|trans }}</li>
+        </ul>
+
+        <h3>{{ 'skills.languages'|trans }}</h3>
+        <ul>
+            <li>{{ 'skills.languages.french'|trans }}</li>
+            <li>{{ 'skills.languages.english'|trans }}</li>
+            <li>{{ 'skills.languages.spanish'|trans }}</li>
+    </section>
 {% endblock %}

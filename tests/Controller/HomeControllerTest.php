@@ -14,12 +14,13 @@ final class HomeControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Bonjour, je suis Jordan');
         self::assertSelectorTextContains('p', 'Bienvenue sur mon portfolio');
-
+        self::assertSelectorTextContains('h2', 'À propos de moi');
 
         $client->request('GET', '/en');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Hi, I\'m Jordan');
         self::assertSelectorTextContains('p', 'Welcome to my portfolio');
+        self::assertSelectorTextContains('h2', 'About me');
 
 
         $client->request('GET', '/es');
