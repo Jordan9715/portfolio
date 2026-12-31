@@ -9,8 +9,14 @@ final class HomeControllerTest extends WebTestCase
     public function testIndex(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/home');
 
+        $client->request('GET', '/fr');
         self::assertResponseIsSuccessful();
+
+        $client->request('GET', '/en');
+        self::assertResponseIsSuccessful();
+
+        $client->request('GET', '/es');
+        self::assertResponseStatusCodeSame(404);
     }
 }
