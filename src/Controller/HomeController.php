@@ -8,11 +8,16 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class HomeController extends AbstractController
 {
+    #[Route('/', name: 'app_root')]
+    public function root(): Response
+    {
+        return $this->redirectToRoute('app_home', ['_locale' => 'fr']);
+    }
+
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'])]
     public function index(): Response
     {
         return $this->render('home/index.html.twig', [
-            'controller_name' => 'HomeController',
-        ]);
+            'controller_name' => 'HomeController']);
     }
 }

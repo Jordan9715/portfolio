@@ -18,5 +18,8 @@ final class HomeControllerTest extends WebTestCase
 
         $client->request('GET', '/es');
         self::assertResponseStatusCodeSame(404);
+
+        $client->request('GET', '/');
+        self::assertResponseRedirects('/fr');
     }
 }
